@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Moderate issues
-        uses: keiyoushi/issue-moderator-action@fdebb7c986daa261c6ace7093e000280e74741a7
+        uses: keiyoushi/issue-moderator-action@c1bae1cf6fd33c272b88505c8bfa0a97b7761eb3
         with:
           repo-token: ${{ github.token }}
           member-token: ${{ secrets.MEMBER_TOKEN }}
@@ -40,10 +40,7 @@ jobs:
           existing-check-enabled: true
           existing-check-labels: |
             ["Source request", "Domain changed"]
-          existing-check-repo-url: https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.json
-
-          url-search-sections: |
-            ["Source link", "Source new URL"]
+          existing-check-repo-url: https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json
 
           auto-close-rules: |
             [
@@ -56,21 +53,21 @@ jobs:
               },
               {
                 "type": "both",
-                "regex": "\\b(remanga\\.org|nhentai(\\.net)?|e([x-])?hentai(\\.org)?|hitomi\\.la|pururin(\\.me)?|hentai2read(\\.com)?|hentai20\\.io)\\b",
+                "regex": "remanga\\.org",
                 "ignoreCase": true,
                 "labels": ["invalid"],
-                "message": "{match} will not be added back as it has been removed [due to legal reasons](https://github.com/github/dmca).\nThis was also mentioned in #14260, which is pinned on the Issues page. Search the existing requests first & don't acknowledge that you searched when you clearly didn't."
+                "message": "ReManga (Russian) will not be added back as it has been removed [due to legal reasons](https://github.com/github/dmca)."
               },
               {
                 "type": "both",
-                "regex": "\\b(kumanga\\.com|sakuramangas\\.org)\\b",
+                "regex": "(kumanga\\.com)",
                 "ignoreCase": true,
                 "labels": ["invalid"],
-                "message": "{match} will not be added back as it is too difficult to maintain.\nThis was also mentioned in #14260, which is pinned on the Issues page. Search the existing requests first & don't acknowledge that you searched when you clearly didn't."
+                "message": "{match} will not be added back as it is too difficult to maintain."
               },
               {
                 "type": "both",
-                "regex": "\\b(centralnovel\\.com)\\b",
+                "regex": "(centralnovel\\.com)",
                 "ignoreCase": true,
                 "labels": ["invalid"],
                 "message": "Novels aren't supported"
